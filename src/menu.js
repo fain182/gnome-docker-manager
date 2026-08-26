@@ -21,8 +21,12 @@ export class DockerMenu {
 
         if (!this._bgClickId) {
             menu.box.reactive = true;
-            this._bgClickId = menu.box.connect("button-press-event", () => {
-                this.resetBulkActions();
+            this._bgClickId = menu.box.connect("button-press-event", (_box, event) => {
+                /* The press on a bulk button bubbles up here before its own
+                   release fires, so resetting it would cancel the pending
+                   confirmation and the action could never run. */
+                if (!this._isInsideBulkAction(global.stage.get_event_actor(event)))
+                    this.resetBulkActions();
                 return Clutter.EVENT_PROPAGATE;
             });
         }
@@ -41,6 +45,12 @@ export class DockerMenu {
 
     resetBulkActions() {
         this._bulkActionResetters.forEach(reset => reset());
+    }
+
+    _isInsideBulkAction(actor) {
+        for (let a = actor; a; a = a.get_parent())
+            if (a._isBulkActionButton) return true;
+        return false;
     }
 
     _buildGroupedMenu(menu) {
@@ -92,6 +102,7 @@ export class DockerMenu {
         const makeBtn = (text, onClick) => {
             const btn = new St.Button({ style_class: "popup-menu-item container-submenu-button", x_expand: true, can_focus: true });
             btn.set_child(new St.Label({ text, x_align: Clutter.ActorAlign.CENTER }));
+            btn._isBulkActionButton = true;
 
             let confirmed = false;
             let loading = false;
