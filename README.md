@@ -1,5 +1,7 @@
 # GNOME Docker Manager Extension
 
+> Fork of [o-fgungor/gnome-docker-manager](https://github.com/o-fgungor/gnome-docker-manager), maintained here with additional fixes.
+
 Manage Docker containers from the GNOME panel. A simple, native design that fits right in with the GNOME Shell.
 
 ![Screenshot](docker_manager_menu.png)
@@ -20,7 +22,7 @@ Manage Docker containers from the GNOME panel. A simple, native design that fits
 You can install this extension from the [GNOME Extensions website](https://extensions.gnome.org).
 
 Alternatively, for manual installation:
-1. Clone the repository.
+1. Clone this repository.
 2. Copy the contents to `~/.local/share/gnome-shell/extensions/docker-manager@omerfarukgungor`.
 3. Restart GNOME Shell (or logout/login).
 4. Enable the extension via GNOME Extensions or Extensions Manager.
