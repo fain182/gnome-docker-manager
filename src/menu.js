@@ -70,16 +70,29 @@ export class DockerMenu {
         };
         for (const [project, containers] of groups) {
             startSection();
-            menu.addMenuItem(new PopupMenu.PopupMenuItem(project, { reactive: false }));
+            menu.addMenuItem(this._createGroupHeader(project));
             this._buildFlatMenu(menu, containers);
             this._addBulkActions(menu, project, containers);
         }
         if (loose.length > 0) {
             startSection();
-            menu.addMenuItem(new PopupMenu.PopupMenuItem("Other Containers", { reactive: false }));
+            menu.addMenuItem(this._createGroupHeader("Other Containers"));
             this._buildFlatMenu(menu, loose);
             this._addBulkActions(menu, "Other", loose);
         }
+    }
+
+    _createGroupHeader(text) {
+        const item = new PopupMenu.PopupMenuItem(text, { reactive: false });
+        item.add_style_class_name("container-group-header");
+        return this._undimInertItem(item);
+    }
+
+    _undimInertItem(item) {
+        /* Non-reactive items are rows used for layout, not disabled commands,
+           but the shell dims them and their children inherit that color. */
+        item.remove_style_class_name("popup-inactive-menu-item");
+        return item;
     }
 
     _buildFlatMenu(menu, containers) {
@@ -96,7 +109,7 @@ export class DockerMenu {
         if (containers.length === 0) return;
         if (isGlobal) menu.addMenuItem(new PopupMenu.PopupSeparatorMenuItem());
 
-        const row = new PopupMenu.PopupBaseMenuItem({ reactive: false });
+        const row = this._undimInertItem(new PopupMenu.PopupBaseMenuItem({ reactive: false }));
         const box = new St.BoxLayout({ x_expand: true, x_align: Clutter.ActorAlign.CENTER, style: "spacing: 12px; padding: 4px 0;" });
 
         const makeBtn = (text, onClick) => {
@@ -264,10 +277,10 @@ export class DockerMenu {
     }
 
     _createActionButton(label, onClick) {
-        const item = new PopupMenu.PopupBaseMenuItem({ reactive: false });
+        const item = this._undimInertItem(new PopupMenu.PopupBaseMenuItem({ reactive: false }));
         item.add_style_class_name("container-action-item");
         const button = new St.Button({ style_class: "popup-menu-item container-submenu-button", x_expand: true, can_focus: true });
-        button.set_child(new St.Label({ text: label, style_class: "container-submenu-button-label" }));
+        button.set_child(new St.Label({ text: label }));
         button.connect("clicked", onClick);
         item.add_child(button);
         return item;

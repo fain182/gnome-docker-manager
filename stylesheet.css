@@ -100,7 +100,6 @@
 
 .container-detail-item {
     font-size: 0.92em;
-    color: #babdb6;
     padding: 1px 12px;
 }
 
@@ -119,10 +118,6 @@
     min-width: 145px; /* Prevent width jumping when text changes to "Are you sure?" */
 }
 
-.container-submenu-button-label {
-    color: rgba(255, 255, 255, 0.96);
-}
-
 .container-submenu-button:hover {
     background-color: rgba(255, 255, 255, 0.06);
 }
@@ -132,15 +127,69 @@
 }
 
 .confirm-start-all {
-    background-color: #2e8b57 !important;
-    color: white !important;
+    background-color: #26a269 !important;
+    color: #ffffff !important;
 }
 
 .confirm-stop-all {
-    background-color: #c0392b !important;
-    color: white !important;
+    background-color: #c01c28 !important;
+    color: #ffffff !important;
 }
 
 /* Dynamic Panel Icon Colors */
 .docker-panel-icon-danger { color: #f66151 !important; }
 .docker-panel-icon-warning { color: #f8e45c !important; }
+
+.container-group-header {
+    font-weight: 700;
+    font-size: 0.9em;
+}
+
+/* extension.js mirrors the shell's style variant onto .docker-light. */
+
+.docker-light .docker-panel-icon-danger { color: #e01b24 !important; }
+.docker-light .docker-panel-icon-warning { color: #e5a50a !important; }
+
+.docker-light .container-toggle-row .quick-toggle {
+    border-color: rgba(0, 0, 0, 0.08);
+}
+
+.docker-light .container-toggle-row .quick-toggle:active {
+    background-color: rgba(0, 0, 0, 0.12) !important;
+}
+
+.docker-light .container-toggle-row .quick-toggle.container-paused {
+    background-color: rgba(229, 165, 10, 0.15);
+}
+
+.docker-light .container-toggle-row .quick-toggle.container-restarting {
+    background-color: rgba(28, 113, 216, 0.13);
+}
+
+.docker-light .container-toggle-row .quick-toggle.container-dead {
+    background-color: rgba(192, 28, 40, 0.12);
+}
+
+.docker-light .container-toggle-row .quick-toggle.container-stopped {
+    background-color: rgba(0, 0, 0, 0.04);
+}
+
+.docker-light .container-toggle-row .quick-toggle.container-paused:hover,
+.docker-light .container-toggle-row .quick-toggle.container-restarting:hover,
+.docker-light .container-toggle-row .quick-toggle.container-dead:hover,
+.docker-light .container-toggle-row .quick-toggle.container-stopped:hover {
+    background-color: rgba(0, 0, 0, 0.07);
+}
+
+.docker-light .container-submenu {
+    background-color: rgba(0, 0, 0, 0.04);
+    border-color: rgba(0, 0, 0, 0.08);
+}
+
+.docker-light .container-submenu-button:hover {
+    background-color: rgba(0, 0, 0, 0.06);
+}
+
+.docker-light .container-submenu-button:active {
+    background-color: rgba(0, 0, 0, 0.1);
+}

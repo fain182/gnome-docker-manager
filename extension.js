@@ -21,6 +21,10 @@ export default class DockerManagerExtension extends Extension {
         this._indicator.menu.actor.add_style_class_name("docker-menu-container");
         this._menuBuilder = new DockerMenu(this);
 
+        this._themeContext = St.ThemeContext.get_for_stage(global.stage);
+        this._themeChangedId = this._themeContext.connect("changed", () => this._applyColorScheme());
+        this._applyColorScheme();
+
         this._panelClickId = this._indicator._box.connect("button-press-event", () => {
             this._buildMenuSafely();
             this._indicator.menu.toggle();
@@ -95,6 +99,12 @@ export default class DockerManagerExtension extends Extension {
             this._eventDebounceId = null;
         }
         
+        if (this._themeChangedId) {
+            this._themeContext.disconnect(this._themeChangedId);
+            this._themeChangedId = null;
+        }
+        this._themeContext = null;
+
         this._indicator?.destroy();
         this._indicator = null;
         if (this._menuScrollView) {
@@ -103,6 +113,17 @@ export default class DockerManagerExtension extends Extension {
         }
         this._menuBuilder = null;
         this._settings = null;
+    }
+
+    _applyColorScheme() {
+        /* St supports neither media queries nor CSS variables, and the shell
+           ships light and dark as separate stylesheets, so the only way for
+           this extension's CSS to follow the theme is a class it can match. */
+        const light = Main.getStyleVariant() === "light";
+        for (const actor of [this._indicator, this._indicator.menu.actor]) {
+            if (light) actor.add_style_class_name("docker-light");
+            else actor.remove_style_class_name("docker-light");
+        }
     }
 
     get _actionInProgress() {
