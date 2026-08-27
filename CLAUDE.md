@@ -26,12 +26,15 @@ To reload without logging out:
    otherwise, and only the user can enable it.
 2. Drive the shell with
    `gdbus call --session --dest org.gnome.Shell --object-path /org/gnome/Shell --method org.gnome.Shell.Eval "<js>"`.
-3. Import the edited module with a cache-busting query
-   (`import('file:///abs/path/src/menu.js?v=' + Date.now())`), copy its prototype
-   properties onto the live class, then call `disableExtension` + `enableExtension`.
-   The disable/enable is mandatory: without it the signal handlers connected by
-   the previous build stay alive and keep running the old logic, which makes the
-   patched code look broken.
+3. Import the edited module with a cache-busting query, copy its prototype
+   properties onto the live class, then call `disableExtension` +
+   `enableExtension`. The disable/enable is mandatory: without it the signal
+   handlers connected by the previous build stay alive and keep running the old
+   logic, which makes the patched code look broken.
+   Import through the same path the shell used, the symlink under
+   `~/.local/share/gnome-shell/extensions/`, not the repo path: a different URL
+   makes GJS re-evaluate the dependencies too, and registering `DockerIndicator`
+   a second time fails with "Type name ... is already registered".
 4. Restore `global.context.unsafe_mode = false` when finished.
 
 Extension output goes to the journal: `journalctl --user -b -o cat | grep -i docker`.
@@ -40,3 +43,8 @@ Extension output goes to the journal: `journalctl --user -b -o cat | grep -i doc
 
 - `event.get_source()` returns `null` inside `button-press-event` handlers.
   Use `global.stage.get_event_actor(event)` to find the actor that was pressed.
+- Use `Main.getStyleVariant()` to tell light from dark. The shell renders dark
+  for the `default` color scheme, `Main.sessionMode.colorScheme` can force a
+  variant regardless of the user setting, and the high contrast sheet is dark.
+- Non-reactive `PopupBaseMenuItem`s carry `popup-inactive-menu-item`, whose
+  dimmed color is inherited by any button inside them.
